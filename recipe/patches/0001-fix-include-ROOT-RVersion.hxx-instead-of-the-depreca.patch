@@ -1,0 +1,35 @@
+From fcafad176b892118332406195d8b9f16b0955e13 Mon Sep 17 00:00:00 2001
+From: Chris Burr <christopher.burr@cern.ch>
+Date: Fri, 18 Dec 2026 22:10:26 +0100
+Subject: [PATCH] fix: include ROOT/RVersion.hxx instead of the deprecated
+ RVersion.h
+
+ROOT 6.42 deprecated RVersion.h with a #warning pointing at
+ROOT/RVersion.hxx, which breaks the build with -Werror:
+
+  RVersion.h:4:2: error: #warning "RVersion.h is deprecated and will be
+  removed in a future release, please include ROOT/RVersion.hxx instead"
+  [-Werror=cpp]
+
+ROOT/RVersion.hxx is available in every ROOT release phlex supports, so
+include it directly.
+---
+ form/root_storage/root_rntuple_write_container.hpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/form/root_storage/root_rntuple_write_container.hpp b/form/root_storage/root_rntuple_write_container.hpp
+index eb5ee63..65fbe6b 100644
+--- a/form/root_storage/root_rntuple_write_container.hpp
++++ b/form/root_storage/root_rntuple_write_container.hpp
+@@ -5,7 +5,7 @@
+ 
+ #include "storage/storage_write_association.hpp"
+ 
+-#include <RVersion.h>
++#include <ROOT/RVersion.hxx>
+ 
+ #include <memory>
+ #include <string>
+-- 
+2.55.0
+
