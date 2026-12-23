@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/Framework-R-D/phlex/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: cc422c99eef60fcf40e91b1a59d9db14c1aded7bbcb6a45fa763cb99897554d1
+  sha256: 4d6ec0dab9de2eb93e260f369b68769874ea99d00d688cf0a7d1d2d2559dbff3
   patches:
     # ROOT 6.42 deprecates RVersion.h with a #warning, which -Werror turns into an error.
     # Not yet upstream (Framework-R-D/phlex).
