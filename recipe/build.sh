@@ -9,7 +9,7 @@ if [[ "${build_platform}" != "${target_platform}" ]]; then
     CMAKE_ARGS="${CMAKE_ARGS} -DCMAKE_CROSSCOMPILING_EMULATOR=env -DPython_EXECUTABLE=${PREFIX}/bin/python"
     CMAKE_ARGS="${CMAKE_ARGS} -DPython_NumPy_INCLUDE_DIR=${SP_DIR}/numpy/_core/include"
 fi
-cmake ${CMAKE_ARGS} -S ${SRC_DIR} -B build --preset default \
+cmake ${CMAKE_ARGS} -G Ninja -S ${SRC_DIR} -B build --preset default \
     -DCMAKE_CXX_STANDARD=${root_cxx_standard} \
     -DCMAKE_INSTALL_LIBDIR=lib \
     -DBUILD_TESTING=OFF \
