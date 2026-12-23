@@ -14,7 +14,8 @@ cmake ${CMAKE_ARGS} -G Ninja -S ${SRC_DIR} -B build --preset default \
     -DCMAKE_INSTALL_LIBDIR=lib \
     -DBUILD_TESTING=OFF \
     -DENABLE_CLANG_TIDY=OFF \
-    -DFORM_USE_RNTUPLE_STORAGE=ON
+    -DFORM_USE_RNTUPLE_STORAGE=ON \
+    -DCMAKE_CXX_SCAN_FOR_MODULES=OFF
 cmake --build build --parallel ${CPU_COUNT}
 cmake --install build
 
